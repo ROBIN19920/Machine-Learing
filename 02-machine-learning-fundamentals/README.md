@@ -1,19 +1,18 @@
 # Machine Learning Fundamentals
 
 ## Overview
-Scope for core ideas and workflows that underpin practical machine learning.
+This module introduces the core ideas behind machine learning: learning from examples, how machine learning relates to artificial intelligence, and the main ways learning problems are organized by their supervision.
 
-## Technical scope
-Problem framing, learning setups, baselines, fitting, generalization, and the modeling workflow.
+## Learning objectives
+- Explain how a trained model uses patterns in data to produce predictions.
+- Distinguish artificial intelligence, machine learning, and deep learning.
+- Identify supervised, unsupervised, semi-supervised, and reinforcement learning setups.
+- Distinguish regression from classification and recognize common unsupervised techniques.
 
-## Relevant concepts and techniques
-Features and targets, model assumptions, bias and variance, overfitting, underfitting, and baseline models.
+## Topics
+1. [Introduction to Machine Learning](01-introduction-to-machine-learning/README.md)
+2. [AI vs ML vs Deep Learning](02-ai-vs-ml-vs-deep-learning/README.md)
+3. [Types of Machine Learning](03-types-of-machine-learning/README.md)
 
-## Implementation approach
-Use small, controlled examples to connect assumptions with observed behavior and keep data splits explicit.
-
-## Planned practical work
-Conceptual demonstrations and baseline implementations will be added when completed; none are claimed yet.
-
-## Relevant tools and libraries
-Python, NumPy, pandas, scikit-learn, and Jupyter.
+## Foundation for later topics
+These concepts provide vocabulary for understanding data preparation, feature engineering, model training, evaluation, and the more specialized methods covered in later modules.
