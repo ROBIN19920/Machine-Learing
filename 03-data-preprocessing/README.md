@@ -13,7 +13,7 @@ Dataset dimensions and schema, missingness, descriptive statistics, duplicate ch
 Fit transformations on training data only and document choices that may affect downstream interpretation.
 
 ## Planned practical work
-The [Initial Data Understanding](01-initial-data-understanding/README.md) project demonstrates a first-pass inspection of the Titanic dataset with pandas. Further preprocessing workflows will be documented as they are completed.
+The [Initial Data Understanding](01-initial-data-understanding/README.md) project demonstrates a first-pass inspection of the Titanic dataset with pandas. [Univariate EDA](02-univariate-eda/README.md) then examines individual categorical and numerical variable distributions. Further preprocessing workflows will be documented as they are completed.
 
 ## Relevant tools and libraries
 Python, pandas, NumPy, and scikit-learn.
