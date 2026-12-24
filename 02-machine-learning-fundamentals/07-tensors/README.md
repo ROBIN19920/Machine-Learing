@@ -1,85 +1,163 @@
 # Tensors
 
-## Introduction
-A **tensor** is a data structure for organizing numerical values across one or more axes. Scalars, vectors, and matrices are low-rank tensors; arrays with three or more axes are higher-dimensional tensors. A tensor's axes can represent different kinds of structure, such as rows and columns, image height and width, or observations over time.
+## Overview
 
-Machine learning uses tensors to store input features, targets, model parameters, and predictions in consistent shapes. NumPy provides multidimensional arrays for numerical computation. Scikit-learn commonly accepts two-dimensional feature matrices for tabular data, while TensorFlow, PyTorch, and other deep-learning frameworks use tensors as their central data representation. Each framework has its own APIs and may use different shape conventions for the same kind of data.
+Tensors are data structures for representing numerical data across one or more dimensions. They provide a common way to organize inputs, targets, batches, images, sequences, and other data used by machine learning and deep learning systems.
 
-## Rank, shape, and number of elements
-The **rank** (also called the number of dimensions or axes) is the count of axes in a tensor. It is not the count of values. The **shape** gives the length of each axis. The **size** is the total number of elements, equal to the product of the shape dimensions.
+In NumPy, tensors are represented by `ndarray` objects. The same general idea appears in machine learning libraries such as scikit-learn and deep-learning frameworks such as TensorFlow and PyTorch, although APIs and preferred axis conventions can differ.
 
-| Structure | Example shape | Rank | Number of elements | Interpretation |
-| --- | --- | ---: | ---: | --- |
-| Scalar | `()` | 0 | 1 | One value |
-| Vector | `(4,)` | 1 | 4 | Four values along one axis |
-| Matrix | `(3, 4)` | 2 | 12 | Three rows and four columns |
-| 3D tensor | `(2, 3, 4)` | 3 | 24 | Two 3-by-4 matrices |
-| 4D tensor | `(5, 2, 3, 4)` | 4 | 120 | Five groups of 3D tensors |
+## Scalars, vectors, matrices, and tensors
 
-For a shape ( (d_1, d_2, \ldots, d_k) ),
+A tensor's **rank** is the number of axes (dimensions) it has. Scalar, vector, and matrix are familiar names for tensors of rank zero, one, and two.
+
+| Representation | Rank | Example shape | Example |
+| --- | ---: | --- | --- |
+| Scalar | 0 | `()` | A single numeric value |
+| Vector | 1 | `(4,)` | Four feature values |
+| Matrix | 2 | `(3, 4)` | Three records with four features each |
+| 3D tensor | 3 | `(2, 3, 4)` | Two matrices, each with three rows and four columns |
+| 4D tensor | 4 | `(10, 28, 28, 1)` | A batch of ten grayscale images |
+| Higher-rank tensor | 5 | `(4, 20, 64, 64, 3)` | Four videos, each with twenty RGB frames |
+
+A vector containing four values is still a rank-1 tensor: its shape is `(4,)`, not rank 4. The number of values is its **size**.
+
+## Core tensor properties
+
+NumPy arrays expose several properties that describe their structure:
+
+| Property | Meaning | Example |
+| --- | --- | --- |
+| `ndim` | Number of axes, also called rank | `2` |
+| `shape` | Length of the array along each axis | `(3, 4)` |
+| `size` | Total number of elements | `12` |
+| `dtype` | Data type used to store each element | `int64`, `float32` |
+
+For a tensor with shape `(3, 4)`, the size is:
 
 \[
-\text{rank} = k, \qquad \text{number of elements} = \prod_{i=1}^{k} d_i.
+3 \times 4 = 12
 \]
 
-A four-value vector therefore has rank 1, shape `(4,)`, and size 4. A matrix with shape `(3, 4)` has rank 2 and size 12. A data record may have four features, but that does not make the record itself a rank-4 tensor: represented as one feature vector, it has rank 1 and shape `(4,)`. A collection of such records forms a rank-2 feature matrix.
+For a tensor with shape `(100, 28, 28, 3)`, the size is:
 
-### Common tensor ranks
-- **Scalar (0D):** one number, such as a measured temperature or a loss value.
-- **Vector (1D):** an ordered sequence, such as the features for one record.
-- **Matrix (2D):** rows and columns, such as records by features.
-- **3D tensor:** three axes, often used for sequences with features or a single color image.
-- **4D tensor:** four axes, often used for a batch of images or a batch of time-series sequences.
-- **Higher-dimensional tensors:** five or more axes can group data along additional meaningful dimensions, such as batches, time, spatial coordinates, and channels.
+\[
+100 \times 28 \times 28 \times 3 = 235{,}200
+\]
 
-These labels describe the number of axes; the meaning of each axis comes from the application.
+The shape tells us how elements are organized; the size tells us how many elements there are in total.
 
-## NumPy tensor properties
-NumPy arrays expose four useful properties:
+## Creating tensors with NumPy
 
-| Property | Meaning | Example for shape `(3, 4)` |
-| --- | --- | --- |
-| `ndim` | Number of axes (rank) | `2` |
-| `shape` | Length of each axis | `(3, 4)` |
-| `size` | Total element count | `12` |
-| `dtype` | Numeric representation of each element | For example, `int64` or `float64` |
+NumPy's `np.array()` function creates arrays from Python values and nested sequences.
 
-For example, `np.array([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])` has `ndim == 2`, `shape == (3, 4)`, and `size == 12`. Its `dtype` depends on the values and any explicit dtype provided. A floating-point array with the same shape has the same rank, shape, and size, but can use more bytes per element.
+```python
+import numpy as np
 
-## Tensors in machine-learning data
-The dimensions below are illustrative examples. Actual shapes depend on the dataset, batching strategy, and framework conventions.
+scalar = np.array(7)
+vector = np.array([10, 20, 30, 40])
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+tensor_3d = np.array([
+    [[1, 2], [3, 4]],
+    [[5, 6], [7, 8]],
+])
 
-### Tabular records
-Suppose student records contain two features: CGPA and IQ. One student's feature vector could have shape `(2,)`, for example `[3.6, 112]`. A dataset of 100 students could be represented by a feature matrix of shape `(100, 2)`: axis 0 indexes students and axis 1 indexes features. The number of features in an individual record is 2, while the feature matrix has rank 2. A target such as placement outcome is commonly stored separately, with one label per student.
+for name, tensor in {
+    "scalar": scalar,
+    "vector": vector,
+    "matrix": matrix,
+    "3D tensor": tensor_3d,
+}.items():
+    print(name, tensor.shape, tensor.ndim, tensor.size, tensor.dtype)
+```
 
-### Text representations
-Text can be represented numerically by assigning each word a vector. If each word vector has 50 values, a sentence with 12 tokens can be represented as a matrix of shape `(12, 50)`: tokens by vector components. A collection of 200 equally sized sentences could have shape `(200, 12, 50)`: sentences, tokens per sentence, and vector components. In practice, variable-length sentences are often padded or otherwise handled so batches have compatible shapes.
+Adding another axis changes the rank and shape. It does not necessarily change the values or meaning of the underlying observations; it changes how they are grouped and indexed.
+
+## Axes and shape interpretation
+
+Each position in a shape describes one axis. For example, a matrix with shape `(5, 3)` contains five rows and three columns. In a tabular dataset, this commonly means five records and three features.
+
+Axis meanings are determined by the application and the chosen convention. A shape alone does not tell us whether an axis represents records, time steps, channels, or something else; that interpretation must be documented.
+
+## Machine-learning data representations
+
+### Tabular data
+
+Suppose each student is described by CGPA, IQ, and an encoded location feature. One student can be represented by a feature vector with shape `(3,)`. A dataset containing 1,000 students can be represented by a feature matrix with shape `(1000, 3)`.
+
+- One row represents one student.
+- One column represents one feature.
+- The complete feature matrix is rank 2.
+
+The target labels (for example, placement outcome) are usually stored separately as a one-dimensional array with shape `(1000,)` for a single target per student.
+
+### Text data
+
+A numerical model cannot directly operate on raw words as ordinary numeric features. A text-processing pipeline first converts tokens into numerical representations. In a simple illustrative example, each word can be represented by a vector of four values.
+
+- One word: shape `(4,)`.
+- A sentence containing five word vectors: shape `(5, 4)`.
+- A batch of eight equally sized sentences: shape `(8, 5, 4)`.
+
+Real systems may use learned embeddings, token IDs, masks, padding, and other representations. The small vectors here are only for explaining the shape.
 
 ### Time-series data
-A sequence with 30 time steps and 4 measured features per step can have shape `(30, 4)`: time steps by features. A batch of 64 sequences of that length can have shape `(64, 30, 4)`: sequences, time steps, and features. When sequence lengths vary, preprocessing may pad or group sequences before forming a dense batch.
+
+A time-series dataset may contain observations at regular time intervals. If there are 365 days and two measured features per day, one series can have shape `(365, 2)`:
+
+- Axis 0: time steps (days).
+- Axis 1: measured features.
+
+A batch of 32 such sequences can have shape `(32, 365, 2)`, where the first axis identifies the sequence in the batch.
 
 ### Images
-A grayscale image with height 28 and width 28 can be stored as `(28, 28)`, with axes for rows and columns of pixels. Some APIs explicitly include a single channel and represent it as `(28, 28, 1)`. An RGB image commonly has shape `(height, width, channels)`, such as `(28, 28, 3)`, where the final axis contains red, green, and blue values. A batch of 100 RGB images at that illustrative resolution has shape `(100, 28, 28, 3)`.
 
-Image layouts vary: some frameworks conventionally put channels first, such as `(channels, height, width)` or `(batch, channels, height, width)`. Always check the API's expected convention.
+An image is made up of pixels, with numerical values representing pixel intensity or colour.
 
-### Video
-A video can be represented as a sequence of image frames. An illustrative RGB video with 60 frames, each 28 by 28 pixels, has shape `(60, 28, 28, 3)`: frames, height, width, and channels. A batch of 8 such videos can have shape `(8, 60, 28, 28, 3)`, corresponding to `(batch, frames, height, width, channels)`. Video layouts also vary across frameworks, so axis order should be verified.
+- A grayscale image can be represented by `(height, width)`.
+- An RGB image can be represented by `(height, width, 3)`, where the final axis contains red, green, and blue channels.
+- A batch of RGB images can be represented by `(batch, height, width, 3)`.
+
+For example, 100 RGB images of size 28 × 28 have shape `(100, 28, 28, 3)`. Frameworks may use a different channel order, such as `(batch, channels, height, width)`; always check the framework and model's expected convention.
+
+### Videos
+
+A video can be represented as a sequence of image frames. A batch of RGB videos can use the shape:
+
+`(batch, frames, height, width, channels)`
+
+For example, `(4, 20, 64, 64, 3)` represents four videos, each containing 20 RGB frames of size 64 × 64. The axes represent video batch, frame index, image height, image width, and colour channel.
 
 ## Tensor size and memory
-The element count is the product of all dimensions. For shape `(100, 28, 28, 3)`,
+
+The number of elements is the product of the dimensions in the shape:
 
 \[
-100 \times 28 \times 28 \times 3 = 235{,}200 \text{ elements}.
+\text{size} = \prod_{i=1}^{n} d_i
 \]
 
-The approximate storage for the values is the element count multiplied by the number of bytes per element:
+The approximate raw array storage is:
 
 \[
-\text{storage in bytes} = \text{size} \times \text{bytes per element}.
+\text{memory in bytes} = \text{size} \times \text{bytes per element}
 \]
 
-If the array uses 32-bit floating-point values (`float32`, 4 bytes each), it needs (235{,}200 \times 4 = 940{,}800) bytes for element data. That is about 0.941 MB using decimal megabytes (1 MB = 1,000,000 bytes), or about 0.898 MiB using binary mebibytes (1 MiB = 1,048,576 bytes). A 64-bit type uses twice as many bytes per value. This calculation estimates array payload only; object metadata and framework overhead can add memory use.
+For a `float32` array with shape `(100, 28, 28, 3)`:
 
-## Summary
-Tensor rank counts axes, shape describes the length of each axis, and size counts all values. Understanding these properties makes it easier to organize tabular, text, time-series, image, and video data and to match arrays to the input conventions of a numerical or ML library.
+- Number of elements: 235,200.
+- Storage per element: 4 bytes.
+- Raw storage: 940,800 bytes.
+- In MiB (dividing by 1,024²): approximately 0.897 MiB.
+
+This estimates the array's element storage only. It excludes Python object overhead, temporary arrays, model parameters, gradients, and other runtime allocations. Compression and storage formats can also change the size of files on disk.
+
+## Practical notebook
+
+The accompanying [tensors.ipynb](tensors.ipynb) notebook creates tensors of different ranks, inspects their properties, and demonstrates tabular, text, time-series, image, and video-shaped data. It also calculates raw array memory requirements and includes practice exercises.
+
+## Key takeaways
+
+- A tensor is a structured collection of values that can have zero or more axes.
+- Rank is the number of axes; shape records the length of each axis.
+- Size is the total number of elements and is the product of the shape dimensions.
+- Axis meaning depends on the application and must be interpreted in context.
+- Machine-learning inputs commonly use matrices and higher-rank tensors to represent batches, sequences, images, and videos.
