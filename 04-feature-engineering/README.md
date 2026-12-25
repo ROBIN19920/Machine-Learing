@@ -1,19 +1,19 @@
 # Feature Engineering
 
 ## Overview
-Scope for representing data in forms that support effective and interpretable modeling.
+Feature engineering represents available data in forms that help machine-learning models learn useful patterns and support clear interpretation.
 
 ## Technical scope
-Feature construction, transformations, selection, and representation for tabular and other structured inputs.
+This section begins with the concepts and workflow behind creating, transforming, extracting, and selecting model features. Later practical modules can apply these ideas to specific data types and modeling tasks.
 
 ## Relevant concepts and techniques
-Domain-derived features, interaction terms, transformations, feature selection, and dimensionality considerations.
+Domain knowledge, data representation, feature construction and transformation, feature extraction, feature selection, and data leakage prevention.
 
 ## Implementation approach
 Keep transformations reproducible, validate them within the training workflow, and state their assumptions.
 
 ## Planned practical work
-Examples and comparisons will be documented after implementation; none are claimed at this stage.
+The [Introduction to Feature Engineering](01-introduction-to-feature-engineering/README.md) provides the conceptual foundation. Future practical modules will be added as they are completed; no practical implementation is claimed here.
 
 ## Relevant tools and libraries
 Python, pandas, NumPy, SciPy, and scikit-learn.
