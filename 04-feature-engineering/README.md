@@ -12,8 +12,11 @@ Domain knowledge, data representation, feature construction and transformation, 
 ## Implementation approach
 Keep transformations reproducible, validate them within the training workflow, and state their assumptions.
 
-## Planned practical work
-The [Introduction to Feature Engineering](01-introduction-to-feature-engineering/README.md) provides the conceptual foundation. Future practical modules will be added as they are completed; no practical implementation is claimed here.
+## Practical modules
+The [Introduction to Feature Engineering](01-introduction-to-feature-engineering/README.md) provides the conceptual foundation.
+
+- [Standardization and Feature Scaling](02-standardization-and-feature-scaling/README.md) demonstrates standardization with scikit-learn and a reproducible train-test workflow.
+- [Normalization and Min-Max Scaling](03-normalization-and-min-max-scaling/README.md) implements Min-Max Scaling with scikit-learn on the Wine dataset and compares it conceptually with Mean Normalization, MaxAbs Scaling, and Robust Scaling.
 
 ## Relevant tools and libraries
 Python, pandas, NumPy, SciPy, and scikit-learn.

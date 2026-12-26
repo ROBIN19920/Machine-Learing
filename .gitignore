@@ -69,6 +69,12 @@ datasets/
 *.xlsx
 *.xls
 
+# This small sample dataset is an intentional part of the scaling module.
+!04-feature-engineering/02-standardization-and-feature-scaling/data/
+!04-feature-engineering/02-standardization-and-feature-scaling/data/Social_Network_Ads.csv
+!04-feature-engineering/03-normalization-and-min-max-scaling/data/
+!04-feature-engineering/03-normalization-and-min-max-scaling/data/wine_data.csv
+
 # To version a small, intentional sample dataset, add narrow exceptions, e.g.:
 # !data/
 # !data/sample/
