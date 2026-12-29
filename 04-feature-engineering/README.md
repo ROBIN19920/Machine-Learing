@@ -21,6 +21,7 @@ The [Introduction to Feature Engineering](01-introduction-to-feature-engineering
 - [One-Hot Encoding](05-one-hot-encoding/README.md) encodes nominal input features with pandas and scikit-learn, explains reference-category removal, and groups rare high-cardinality brands using training-only frequencies.
 - [ColumnTransformer](06-column-transformer/README.md) compares manual preprocessing with a combined `ColumnTransformer` for fever imputation, cough ordinal encoding, gender/city one-hot encoding, and age passthrough.
 - [Scikit-Learn Pipelines](07-sklearn-pipelines/README.md) compares manual and Pipeline-based preprocessing for Titanic classification, integrates `ColumnTransformer`, evaluates with cross-validation and hyperparameter tuning, and exports a fitted Pipeline for raw-input inference.
+- [FunctionTransformer](08-function-transformer/README.md) covers mathematical feature transformations with `FunctionTransformer`, distribution analysis, model comparisons, and selective feature transformations with `ColumnTransformer`.
 
 ## Relevant tools and libraries
 Python, pandas, NumPy, SciPy, and scikit-learn.
