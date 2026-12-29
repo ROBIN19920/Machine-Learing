@@ -76,6 +76,8 @@ datasets/
 !04-feature-engineering/03-normalization-and-min-max-scaling/data/wine_data.csv
 !04-feature-engineering/04-ordinal-encoding/data/
 !04-feature-engineering/04-ordinal-encoding/data/customer.csv
+!04-feature-engineering/05-one-hot-encoding/data/
+!04-feature-engineering/05-one-hot-encoding/data/cars.csv
 
 # To version a small, intentional sample dataset, add narrow exceptions, e.g.:
 # !data/
