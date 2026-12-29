@@ -85,3 +85,5 @@ datasets/
 # !data/
 # !data/sample/
 # !data/sample/example.csv
+!04-feature-engineering/07-sklearn-pipelines/data/
+!04-feature-engineering/07-sklearn-pipelines/data/train.csv
