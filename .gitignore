@@ -78,6 +78,8 @@ datasets/
 !04-feature-engineering/04-ordinal-encoding/data/customer.csv
 !04-feature-engineering/05-one-hot-encoding/data/
 !04-feature-engineering/05-one-hot-encoding/data/cars.csv
+!04-feature-engineering/06-column-transformer/data/
+!04-feature-engineering/06-column-transformer/data/covid_toy.csv
 
 # To version a small, intentional sample dataset, add narrow exceptions, e.g.:
 # !data/

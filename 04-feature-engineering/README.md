@@ -19,6 +19,7 @@ The [Introduction to Feature Engineering](01-introduction-to-feature-engineering
 - [Normalization and Min-Max Scaling](03-normalization-and-min-max-scaling/README.md) implements Min-Max Scaling with scikit-learn on the Wine dataset and compares it conceptually with Mean Normalization, MaxAbs Scaling, and Robust Scaling.
 - [Ordinal Encoding](04-ordinal-encoding/README.md) distinguishes nominal and ordinal categorical variables, applies `OrdinalEncoder` to explicitly ordered input features, and uses `LabelEncoder` for target labels with training-only fitting to avoid leakage.
 - [One-Hot Encoding](05-one-hot-encoding/README.md) encodes nominal input features with pandas and scikit-learn, explains reference-category removal, and groups rare high-cardinality brands using training-only frequencies.
+- [ColumnTransformer](06-column-transformer/README.md) compares manual preprocessing with a combined `ColumnTransformer` for fever imputation, cough ordinal encoding, gender/city one-hot encoding, and age passthrough.
 
 ## Relevant tools and libraries
 Python, pandas, NumPy, SciPy, and scikit-learn.
